@@ -52,7 +52,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 	@Override
 	public EmployeeResponse createEmployee(EmployeeRequest employeeRequest) {
 
-		employeeValidator.validateEmployeeRequest(employeeRequest);
+		employeeValidator.validateCreateEmployeeRequest(employeeRequest);
 
 		DepartmentDTO departmentDTO = departmentRepository
 				.findByDepartmentName(employeeRequest.getEmployeeDepartment());
@@ -85,7 +85,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 		
 		checkEmployeeIdAndValidate(employeeId);
 		
-		employeeValidator.validateEmployeeRequest(employeeRequest);
+		employeeValidator.validateUpdateEmployeeRequest(employeeRequest,employeeId);
 
 		EmployeeDTO employeeDTO = employeeRepository.findById(employeeId).get();
 		

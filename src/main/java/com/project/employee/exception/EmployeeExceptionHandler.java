@@ -14,10 +14,11 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import com.project.employee.controller.EmployeeController;
 import com.project.employee.model.EmployeeErrorResponse;
 import com.project.employee.model.ErrorStatus;
 
-@ControllerAdvice
+@ControllerAdvice(assignableTypes = EmployeeController.class)
 public class EmployeeExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(EmployeeExceptionHandler.class);
@@ -55,7 +56,7 @@ public class EmployeeExceptionHandler extends ResponseEntityExceptionHandler {
         if (status.is5xxServerError()) {
             log.error("Server error [code={}, status={}]: {}", ex.getCode(), status.value(), ex.getMessage(), ex);
         } else {
-            log.warn("Validation/client error [code={}, status={}]: {}", ex.getCode(), status.value(), ex.getMessage());
+            log.warn("Validation/client error [code={}, status={}]: {}", ex.getCode(), status.value(), ex.getMessage(),ex);
         }
         return new ResponseEntity<>(errorResponse, status);
     }

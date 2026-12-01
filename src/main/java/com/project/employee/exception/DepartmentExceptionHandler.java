@@ -15,10 +15,11 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import com.project.employee.controller.DepartmentController;
 import com.project.employee.model.DepartmentErrorResponse;
 import com.project.employee.model.ErrorStatus;
 
-@ControllerAdvice
+@ControllerAdvice(assignableTypes = DepartmentController.class)
 public class DepartmentExceptionHandler extends ResponseEntityExceptionHandler{
 
 	private static final Logger log = LoggerFactory.getLogger(DepartmentExceptionHandler.class);
