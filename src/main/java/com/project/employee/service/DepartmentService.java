@@ -1,0 +1,18 @@
+package com.project.employee.service;
+
+import java.util.List;
+
+import com.project.employee.model.DepartmentRequest;
+import com.project.employee.model.DepartmentResponse;
+
+public interface DepartmentService {
+
+	DepartmentResponse createDepartment(DepartmentRequest request);
+
+	List<DepartmentResponse> getAllDepartments();
+
+	void updateDepartment(DepartmentRequest request, Long departmentId);
+
+	void deleteDepartment(Long departmentId);
+
+}

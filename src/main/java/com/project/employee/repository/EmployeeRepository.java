@@ -1,0 +1,16 @@
+package com.project.employee.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.project.employee.entity.EmployeeDTO;
+
+@Repository
+public interface EmployeeRepository extends JpaRepository<EmployeeDTO,Long>{
+	
+	public EmployeeDTO findByEmployeeCode(String employeeCode);
+	
+	public EmployeeDTO findByEmployeeEmail(String employeeEmailId);
+	
+	
+}
