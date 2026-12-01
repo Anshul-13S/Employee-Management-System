@@ -74,5 +74,4 @@ public class EmployeeDTO {
     @UpdateTimestamp
     @Column(name = "employee_updated_at", nullable = false)
     private LocalDateTime employeeUpdatedAt;
-    
 }
