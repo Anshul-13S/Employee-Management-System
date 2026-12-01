@@ -22,6 +22,7 @@ import com.project.employee.model.ErrorStatus;
 @ControllerAdvice(assignableTypes = DepartmentController.class)
 public class DepartmentExceptionHandler extends ResponseEntityExceptionHandler{
 
+	
 	private static final Logger log = LoggerFactory.getLogger(DepartmentExceptionHandler.class);
 
     private static final Map<Integer, HttpStatus> STATUS_MAPPING = Map.ofEntries(
