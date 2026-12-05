@@ -2,6 +2,8 @@ package com.project.employee.controller;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,6 +23,8 @@ import com.project.employee.service.EmployeeService;
 @RestController
 @RequestMapping(value="/employee")
 public class EmployeeController {
+	
+	private static final Logger log = LoggerFactory.getLogger(EmployeeController.class);
 
 	private EmployeeService employeeService;
 	
@@ -32,6 +36,7 @@ public class EmployeeController {
 	@GetMapping(path="/getAllEmployees")
 	public ResponseEntity<List<EmployeeResponse>> getAllEmployees()
 	{
+		log.info("Inside getAllEmployees API ");
 		List<EmployeeResponse> employeeResponse = employeeService.getAllEmployees();
 		return ResponseEntity.ok(employeeResponse);	
 	}
@@ -39,6 +44,7 @@ public class EmployeeController {
 	@GetMapping("/getEmployeeById")
 	public ResponseEntity<EmployeeResponse> getEmployeeById(@RequestParam(required = false) Long employeeId)
 	{
+		log.info("Inside getEmployeeById API ");
 		EmployeeResponse response = employeeService.getEmployeeById(employeeId);
 		
 		return ResponseEntity.ok(response);
@@ -47,6 +53,7 @@ public class EmployeeController {
 	@PostMapping(path="/createEmployee")
 	public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeRequest employeeRequest)
 	{
+		log.info("Inside createEmployee API ");
 		EmployeeResponse employeeResponse = employeeService.createEmployee(employeeRequest);
 		
 		return new ResponseEntity<>(employeeResponse,HttpStatus.CREATED);
@@ -55,6 +62,7 @@ public class EmployeeController {
 	@PatchMapping(path="/updateEmployee/{employeeId}")
 	public ResponseEntity<Void> updateEmployee(@RequestBody EmployeeRequest employeeRequest, @PathVariable Long employeeId)
 	{
+		log.info("Inside updateEmployee API ");
 		employeeService.updateEmployee(employeeRequest,employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
@@ -62,6 +70,7 @@ public class EmployeeController {
 	@DeleteMapping(path="/deleteEmployee")
 	public ResponseEntity<Void> deleteEmployee(@RequestParam Long employeeId)
 	{
+		log.info("Inside deleteEmployee API ");
 		employeeService.deleteEmployee(employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
