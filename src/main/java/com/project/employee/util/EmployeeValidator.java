@@ -7,7 +7,6 @@ import com.project.employee.entity.EmployeeDTO;
 import com.project.employee.exception.EmployeeException;
 import com.project.employee.model.EmployeeRequest;
 import com.project.employee.model.ErrorStatus;
-import com.project.employee.repository.DepartmentRepository;
 import com.project.employee.repository.EmployeeRepository;
 
 @Component
@@ -15,11 +14,8 @@ public class EmployeeValidator {
 
 	private EmployeeRepository employeeRepository;
 
-	private DepartmentRepository departmentRepository;
-
-	public EmployeeValidator(EmployeeRepository employeeRepository, DepartmentRepository departmentRepository) {
+	public EmployeeValidator(EmployeeRepository employeeRepository) {
 		this.employeeRepository = employeeRepository;
-		this.departmentRepository = departmentRepository;
 	}
 
 	public void validateCreateEmployeeRequest(EmployeeRequest employeeRequest) {

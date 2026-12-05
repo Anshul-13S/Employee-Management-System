@@ -47,7 +47,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 	@Override
 	public DepartmentResponse createDepartment(DepartmentRequest request) {
 
-		departmentValidator.validateDepartmentRequest(request);
+		departmentValidator.validateCreateDepartmentRequest(request);
 
 		DepartmentDTO departmentDTO = new DepartmentDTO();
 		departmentDTO.setDepartmentCode(request.getDepartmentCode());
@@ -67,7 +67,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 
 		checkDepartmentIdAndValidate(departmentId);
 		
-		departmentValidator.validateDepartmentRequest(request);
+		departmentValidator.validateUpdateDepartmentRequest(request,departmentId);
 		
 		DepartmentDTO departmentDTO = departmentRepository.findById(departmentId).get();
 		departmentDTO.setDepartmentCode(request.getDepartmentCode());
