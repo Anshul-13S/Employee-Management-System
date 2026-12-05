@@ -36,6 +36,14 @@ public class DepartmentController {
 		return ResponseEntity.ok(response);
 	}
 	
+	@GetMapping(path="/getDepartmentByName")
+	public ResponseEntity<DepartmentResponse> getDepartmentByName(@RequestParam(required = false) String departmentName)
+	{
+		DepartmentResponse response = departmentService.getDepartmentByName(departmentName);
+		
+		return ResponseEntity.ok(response);
+	}
+	
 	@PostMapping(value="/createDepartment")
 	public ResponseEntity<DepartmentResponse> createDepartment(@RequestBody DepartmentRequest request)
 	{

@@ -23,9 +23,10 @@ public enum ErrorStatus {
 	DEPARTMENTCODEISNULL(19,"DepartmentCode Is Null or Empty", "Please Provide DepartmentCode"),
 	DEPARTMENTNAMEISNULL(20,"DepartmentName Is Null or Empty", "Please Provide DepartmentName"),
 	DEPARTMENTNAMENOTUNIQUE(21,"DepartmentName Already Exists", "Please Provide Valid DepartmentName"),
-	DEPARTMENTMINSALARYISNULL(22,"DepartmentMinSalary Is Null or Empty", "Please Provide DepartmentMinSalary"),
-	DEPARTMENTMAXSALARYISNULL(23,"DepartmentMaxSalary Is Null or Empty", "Please Provide DepartmentMaxSalary"),
-    DEPARTMENTREQUESTVALIDATIONERROR(24,"DepartmentRequest Is Invalid", "Please Provide Valid DepartmentRequest"),
+	DEPARTMENTNAMENOTEXISTS(22,"DepartmentName Does Not Exists", "Please Provide Valid DepartmentName"),
+	DEPARTMENTMINSALARYISNULL(23,"DepartmentMinSalary Is Null or Empty", "Please Provide DepartmentMinSalary"),
+	DEPARTMENTMAXSALARYISNULL(24,"DepartmentMaxSalary Is Null or Empty", "Please Provide DepartmentMaxSalary"),
+    DEPARTMENTREQUESTVALIDATIONERROR(25,"DepartmentRequest Is Invalid", "Please Provide Valid DepartmentRequest"),
 	SOMETHINGWENTWRONG(50,"Something went wrong", "Please try again or connect with the support team");
 	
 	private int value;

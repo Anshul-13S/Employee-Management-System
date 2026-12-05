@@ -43,6 +43,26 @@ public class DepartmentServiceImpl implements DepartmentService {
 
 		return departmentResponse;
 	}
+	
+	@Override
+	public DepartmentResponse getDepartmentByName(String departmentName) {
+		if(departmentName==null || departmentName.isEmpty() || departmentName.isBlank())
+		{
+			throw new DepartmentException(ErrorStatus.DEPARTMENTNAMEISNULL.getValue(),
+					ErrorStatus.DEPARTMENTNAMEISNULL.getReason(), ErrorStatus.DEPARTMENTNAMEISNULL.getDescription(),
+					HttpStatus.NOT_FOUND.value());
+		}
+		
+		DepartmentDTO response = departmentRepository.findByDepartmentName(departmentName);
+		
+		if(response==null)
+		{
+			throw new DepartmentException(ErrorStatus.DEPARTMENTNAMENOTEXISTS.getValue(),
+					ErrorStatus.DEPARTMENTNAMENOTEXISTS.getReason(), ErrorStatus.DEPARTMENTNAMENOTEXISTS.getDescription(),
+					HttpStatus.NOT_FOUND.value());
+		}
+		return mapToDepartmentResponse(response);
+	}
 
 	@Override
 	public DepartmentResponse createDepartment(DepartmentRequest request) {

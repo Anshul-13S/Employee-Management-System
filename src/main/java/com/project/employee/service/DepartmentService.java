@@ -15,4 +15,6 @@ public interface DepartmentService {
 
 	void deleteDepartment(Long departmentId);
 
+	DepartmentResponse getDepartmentByName(String departmentName);
+
 }
