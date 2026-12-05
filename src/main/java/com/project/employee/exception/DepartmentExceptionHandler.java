@@ -31,6 +31,7 @@ public class DepartmentExceptionHandler extends ResponseEntityExceptionHandler{
             Map.entry(ErrorStatus.DEPARTMENTCODEISNULL.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTNAMEISNULL.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTNAMENOTUNIQUE.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.DEPARTMENTNAMENOTEXISTS.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTMINSALARYISNULL.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTMAXSALARYISNULL.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTREQUESTVALIDATIONERROR.getValue(), HttpStatus.CONFLICT),
