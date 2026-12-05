@@ -36,6 +36,14 @@ public class EmployeeController {
 		return ResponseEntity.ok(employeeResponse);	
 	}
 	
+	@GetMapping("/getEmployeeById")
+	public ResponseEntity<EmployeeResponse> getEmployeeById(@RequestParam(required = false) Long employeeId)
+	{
+		EmployeeResponse response = employeeService.getEmployeeById(employeeId);
+		
+		return ResponseEntity.ok(response);
+	}
+	
 	@PostMapping(path="/createEmployee")
 	public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeRequest employeeRequest)
 	{
