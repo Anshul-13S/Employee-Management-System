@@ -46,12 +46,6 @@ public class EmployeeValidator {
 		
 		EmployeeDTO existingEmployee = employeeRepository.findByEmployeeCode(employeeRequest.getEmployeeCode());
 		
-//		boolean check = existingEmployee!=null;
-//		System.out.println("Check "+check);
-//		
-//		boolean check2= existingEmployee.getEmployeeId().equals(employeeId);
-//		System.out.println("Check2 "+check2);
-		
 		if(existingEmployee!=null && !existingEmployee.getEmployeeId().equals(employeeId))
 		{
 			throw new EmployeeException(ErrorStatus.EMPLOYEECODENOTUNIQUE.getValue(),
