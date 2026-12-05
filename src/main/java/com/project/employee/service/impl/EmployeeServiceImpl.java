@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -34,19 +36,42 @@ public class EmployeeServiceImpl implements EmployeeService {
 		this.employeeValidator = employeeValidator;
 		this.departmentRepository = departmentRepository;
 	}
-	
+
 	@Override
 	public List<EmployeeResponse> getAllEmployees() {
-		
+
 		List<EmployeeResponse> employeeResponse = new ArrayList<>();
-		
+
 		List<EmployeeDTO> employeeDTO = employeeRepository.findAll();
-		
+
 		for (EmployeeDTO emp : employeeDTO) {
-	        EmployeeResponse response = mapToResponse(emp);
-	        employeeResponse.add(response);
-	    }		
+			EmployeeResponse response = mapToResponse(emp);
+			employeeResponse.add(response);
+		}
 		return employeeResponse;
+	}
+
+	@Override
+	public EmployeeResponse getEmployeeById(Long employeeId) {
+		
+		if (employeeId == null) {
+	        throw new EmployeeException(
+	                ErrorStatus.EMPLOYEEIDISNULL.getValue(),
+	                ErrorStatus.EMPLOYEEIDISNULL.getReason(),
+	                ErrorStatus.EMPLOYEEIDISNULL.getDescription(),
+	                HttpStatus.NOT_FOUND.value()
+	        );
+	    }
+
+	    EmployeeDTO employeeDTO = employeeRepository.findById(employeeId)
+	            .orElseThrow(() -> new EmployeeException(
+	                    ErrorStatus.EMPLOYEEIDDONOTEXIST.getValue(),
+	                    ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(),
+	                    ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(),
+	                    HttpStatus.NOT_FOUND.value()
+	            ));
+
+		return mapToResponse(employeeDTO);
 	}
 
 	@Override
@@ -81,14 +106,14 @@ public class EmployeeServiceImpl implements EmployeeService {
 	}
 
 	@Override
-	public void updateEmployee(EmployeeRequest employeeRequest,Long employeeId) {
-		
+	public void updateEmployee(EmployeeRequest employeeRequest, Long employeeId) {
+
 		checkEmployeeIdAndValidate(employeeId);
-		
-		employeeValidator.validateUpdateEmployeeRequest(employeeRequest,employeeId);
+
+		employeeValidator.validateUpdateEmployeeRequest(employeeRequest, employeeId);
 
 		EmployeeDTO employeeDTO = employeeRepository.findById(employeeId).get();
-		
+
 		DepartmentDTO departmentDTO = departmentRepository
 				.findByDepartmentName(employeeRequest.getEmployeeDepartment());
 
@@ -104,10 +129,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 		employeeDTO.setEmployeePhoneNumber(employeeRequest.getEmployeePhoneNumber());
 		employeeDTO.setEmployeeDesignation(employeeRequest.getEmployeeDesignation());
 		employeeDTO.setEmployeeSalary(employeeRequest.getEmployeeSalary());
-		if(employeeRequest.getEmployeeExitDate()!=null)
-		{
-			if(employeeRequest.getEmployeeExitDate().isBefore(employeeDTO.getEmployeeJoiningDate()))
-			{
+		if (employeeRequest.getEmployeeExitDate() != null) {
+			if (employeeRequest.getEmployeeExitDate().isBefore(employeeDTO.getEmployeeJoiningDate())) {
 				throw new EmployeeException(ErrorStatus.EMPLOYEEEXITDATEISINVALID.getValue(),
 						ErrorStatus.EMPLOYEEEXITDATEISINVALID.getReason(),
 						ErrorStatus.EMPLOYEEEXITDATEISINVALID.getDescription(), HttpStatus.NOT_FOUND.value());
@@ -115,62 +138,56 @@ public class EmployeeServiceImpl implements EmployeeService {
 			employeeDTO.setEmployeeStatus(EmployeeStatus.TERMINATED);
 			employeeDTO.setEmployeeExitDate(employeeRequest.getEmployeeExitDate());
 		}
-		
+
 		employeeDTO.setDepartment(departmentDTO);
 		employeeDTO.setEmployeeUpdatedAt(LocalDateTime.now());
 
 		employeeRepository.save(employeeDTO);
 	}
-	
+
 	@Override
 	public void deleteEmployee(Long employeeId) {
-		
-		if(employeeRepository.findById(employeeId).isEmpty())
-		{
+
+		if (employeeRepository.findById(employeeId).isEmpty()) {
 			throw new EmployeeException(ErrorStatus.EMPLOYEEIDDONOTEXIST.getValue(),
-					ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(),
-					ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(), HttpStatus.NOT_FOUND.value());
-		}
-		else
-		{
+					ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(), ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(),
+					HttpStatus.NOT_FOUND.value());
+		} else {
 			employeeRepository.deleteById(employeeId);
 		}
 	}
-	
-	private void checkEmployeeIdAndValidate(Long employeeId)
-	{
-		if(employeeId==null)
-		{
+
+	private void checkEmployeeIdAndValidate(Long employeeId) {
+		if (employeeId == null) {
 			throw new EmployeeException(ErrorStatus.EMPLOYEEIDISNULL.getValue(),
-					ErrorStatus.EMPLOYEEIDISNULL.getReason(),
-					ErrorStatus.EMPLOYEEIDISNULL.getDescription(), HttpStatus.NOT_FOUND.value());
+					ErrorStatus.EMPLOYEEIDISNULL.getReason(), ErrorStatus.EMPLOYEEIDISNULL.getDescription(),
+					HttpStatus.NOT_FOUND.value());
 		}
-		if(employeeRepository.findById(employeeId).isEmpty())
-		{
+		if (employeeRepository.findById(employeeId).isEmpty()) {
 			throw new EmployeeException(ErrorStatus.EMPLOYEEIDDONOTEXIST.getValue(),
-					ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(),
-					ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(), HttpStatus.NOT_FOUND.value());
+					ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(), ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(),
+					HttpStatus.NOT_FOUND.value());
 		}
 	}
-	
-	private EmployeeResponse mapToResponse(EmployeeDTO emp) {
-	    EmployeeResponse response = new EmployeeResponse();
-	    response.setEmployeeId(emp.getEmployeeId());
-	    response.setEmployeeCode(emp.getEmployeeCode());
-	    response.setEmployeeName(emp.getEmployeeName());
-	    response.setEmployeeEmailId(emp.getEmployeeEmail());
-	    response.setEmployeePhoneNumber(emp.getEmployeePhoneNumber());
-	    response.setEmployeeDesignation(emp.getEmployeeDesignation());
-	    response.setEmployeeSalary(emp.getEmployeeSalary());
-	    response.setEmployeeStatus(emp.getEmployeeStatus().toString());
-	    response.setEmployeeJoiningDate(emp.getEmployeeJoiningDate());
-	    response.setEmployeeExitDate(emp.getEmployeeExitDate());
-	    response.setEmployeeCreatedAt(emp.getEmployeeCreatedAt());
-	    response.setEmployeeUpdatedAt(emp.getEmployeeUpdatedAt());
 
-	    if (emp.getDepartment() != null) {
-	        response.setEmployeeDepartment(emp.getDepartment().getDepartmentName());
-	    }
-	    return response;
+	private EmployeeResponse mapToResponse(EmployeeDTO emp) {
+		EmployeeResponse response = new EmployeeResponse();
+		response.setEmployeeId(emp.getEmployeeId());
+		response.setEmployeeCode(emp.getEmployeeCode());
+		response.setEmployeeName(emp.getEmployeeName());
+		response.setEmployeeEmailId(emp.getEmployeeEmail());
+		response.setEmployeePhoneNumber(emp.getEmployeePhoneNumber());
+		response.setEmployeeDesignation(emp.getEmployeeDesignation());
+		response.setEmployeeSalary(emp.getEmployeeSalary());
+		response.setEmployeeStatus(emp.getEmployeeStatus().toString());
+		response.setEmployeeJoiningDate(emp.getEmployeeJoiningDate());
+		response.setEmployeeExitDate(emp.getEmployeeExitDate());
+		response.setEmployeeCreatedAt(emp.getEmployeeCreatedAt());
+		response.setEmployeeUpdatedAt(emp.getEmployeeUpdatedAt());
+
+		if (emp.getDepartment() != null) {
+			response.setEmployeeDepartment(emp.getDepartment().getDepartmentName());
+		}
+		return response;
 	}
 }
