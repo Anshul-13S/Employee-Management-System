@@ -25,6 +25,8 @@ import com.project.employee.service.EmployeeService;
 public class EmployeeController {
 	
 	private static final Logger log = LoggerFactory.getLogger(EmployeeController.class);
+	
+	// Developer A: Employee controller logging enhancement.
 
 	private EmployeeService employeeService;
 	
