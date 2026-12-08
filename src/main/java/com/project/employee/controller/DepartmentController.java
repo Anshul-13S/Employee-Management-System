@@ -44,6 +44,13 @@ public class DepartmentController {
 		return ResponseEntity.ok(response);
 	}
 	
+	@GetMapping("/searchDepartments")
+	public ResponseEntity<List<DepartmentResponse>> searchDepartments(@RequestParam(required=false) String keyword)
+	{
+		List<DepartmentResponse> response = departmentService.searchDepartments(keyword);
+		return ResponseEntity.ok(response);
+	}
+	
 	@PostMapping(value="/createDepartment")
 	public ResponseEntity<DepartmentResponse> createDepartment(@RequestBody DepartmentRequest request)
 	{

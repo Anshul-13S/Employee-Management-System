@@ -43,25 +43,47 @@ public class DepartmentServiceImpl implements DepartmentService {
 
 		return departmentResponse;
 	}
-	
+
 	@Override
 	public DepartmentResponse getDepartmentByName(String departmentName) {
-		if(departmentName==null || departmentName.isEmpty() || departmentName.isBlank())
-		{
+		if (departmentName == null || departmentName.isEmpty() || departmentName.isBlank()) {
 			throw new DepartmentException(ErrorStatus.DEPARTMENTNAMEISNULL.getValue(),
 					ErrorStatus.DEPARTMENTNAMEISNULL.getReason(), ErrorStatus.DEPARTMENTNAMEISNULL.getDescription(),
 					HttpStatus.NOT_FOUND.value());
 		}
-		
+
 		DepartmentDTO response = departmentRepository.findByDepartmentName(departmentName);
-		
-		if(response==null)
-		{
+
+		if (response == null) {
 			throw new DepartmentException(ErrorStatus.DEPARTMENTNAMENOTEXISTS.getValue(),
-					ErrorStatus.DEPARTMENTNAMENOTEXISTS.getReason(), ErrorStatus.DEPARTMENTNAMENOTEXISTS.getDescription(),
-					HttpStatus.NOT_FOUND.value());
+					ErrorStatus.DEPARTMENTNAMENOTEXISTS.getReason(),
+					ErrorStatus.DEPARTMENTNAMENOTEXISTS.getDescription(), HttpStatus.NOT_FOUND.value());
 		}
 		return mapToDepartmentResponse(response);
+	}
+
+	@Override
+	public List<DepartmentResponse> searchDepartments(String keyword) {
+
+		if (keyword == null || keyword.isBlank()) {
+			throw new DepartmentException(ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getValue(),
+					ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getReason(),
+					ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+
+		List<DepartmentResponse> departmentResponseList = new ArrayList<>();
+
+		List<DepartmentDTO> departmentDTOList = departmentRepository
+				.findByDepartmentNameContainingIgnoreCaseOrDepartmentCodeContainingIgnoreCase(keyword, keyword);
+		
+		for(DepartmentDTO dto : departmentDTOList)
+		{
+			DepartmentResponse response = mapToDepartmentResponse(dto);
+			
+			departmentResponseList.add(response);
+		}
+
+		return departmentResponseList;
 	}
 
 	@Override
@@ -78,7 +100,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 		departmentDTO.setDepartmentUpdatedAt(LocalDateTime.now());
 
 		departmentRepository.save(departmentDTO);
-		
+
 		return mapToDepartmentResponse(departmentDTO);
 	}
 
@@ -86,18 +108,18 @@ public class DepartmentServiceImpl implements DepartmentService {
 	public void updateDepartment(DepartmentRequest request, Long departmentId) {
 
 		checkDepartmentIdAndValidate(departmentId);
-		
-		departmentValidator.validateUpdateDepartmentRequest(request,departmentId);
-		
+
+		departmentValidator.validateUpdateDepartmentRequest(request, departmentId);
+
 		DepartmentDTO departmentDTO = departmentRepository.findById(departmentId).get();
 		departmentDTO.setDepartmentCode(request.getDepartmentCode());
 		departmentDTO.setDepartmentName(request.getDepartmentName());
 		departmentDTO.setDepartmentMinSalary(request.getDepartmentMinSalary());
 		departmentDTO.setDepartmentMaxSalary(request.getDepartmentMaxSalary());
 		departmentDTO.setDepartmentUpdatedAt(LocalDateTime.now());
-		
+
 		departmentRepository.save(departmentDTO);
-		
+
 	}
 
 	@Override
@@ -107,7 +129,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 
 		departmentRepository.deleteById(departmentId);
 	}
-	
+
 	private void checkDepartmentIdAndValidate(Long departmentId) {
 
 		if (departmentId == null) {

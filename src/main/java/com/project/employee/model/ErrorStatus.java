@@ -28,6 +28,7 @@ public enum ErrorStatus {
 	DEPARTMENTMINSALARYISNULL(23,"DepartmentMinSalary Is Null or Empty", "Please Provide DepartmentMinSalary"),
 	DEPARTMENTMAXSALARYISNULL(24,"DepartmentMaxSalary Is Null or Empty", "Please Provide DepartmentMaxSalary"),
     DEPARTMENTREQUESTVALIDATIONERROR(25,"DepartmentRequest Is Invalid", "Please Provide Valid DepartmentRequest"),
+    DEPARTMENTSEARCHKEYISNULL(27, "DepartmentSearchKey Is Null or Empty", "Please Provide DepartmentSearchKey"),
 	SOMETHINGWENTWRONG(50,"Something went wrong", "Please try again or connect with the support team");
 	
 	private int value;
