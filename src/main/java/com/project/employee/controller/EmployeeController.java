@@ -50,6 +50,14 @@ public class EmployeeController {
 		return ResponseEntity.ok(response);
 	}
 	
+	@GetMapping("/searchEmployees")
+	public ResponseEntity<List<EmployeeResponse>> searchEmployees(@RequestParam(required=false) String keyword)
+	{
+		List<EmployeeResponse> response = employeeService.searchEmployees(keyword);
+		
+		return ResponseEntity.ok(response);
+	}
+	
 	@PostMapping(path="/createEmployee")
 	public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeRequest employeeRequest)
 	{

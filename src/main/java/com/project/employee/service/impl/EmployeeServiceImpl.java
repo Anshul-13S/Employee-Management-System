@@ -53,25 +53,43 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	@Override
 	public EmployeeResponse getEmployeeById(Long employeeId) {
-		
-		if (employeeId == null) {
-	        throw new EmployeeException(
-	                ErrorStatus.EMPLOYEEIDISNULL.getValue(),
-	                ErrorStatus.EMPLOYEEIDISNULL.getReason(),
-	                ErrorStatus.EMPLOYEEIDISNULL.getDescription(),
-	                HttpStatus.NOT_FOUND.value()
-	        );
-	    }
 
-	    EmployeeDTO employeeDTO = employeeRepository.findById(employeeId)
-	            .orElseThrow(() -> new EmployeeException(
-	                    ErrorStatus.EMPLOYEEIDDONOTEXIST.getValue(),
-	                    ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(),
-	                    ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(),
-	                    HttpStatus.NOT_FOUND.value()
-	            ));
+		if (employeeId == null) {
+			throw new EmployeeException(ErrorStatus.EMPLOYEEIDISNULL.getValue(),
+					ErrorStatus.EMPLOYEEIDISNULL.getReason(), ErrorStatus.EMPLOYEEIDISNULL.getDescription(),
+					HttpStatus.NOT_FOUND.value());
+		}
+
+		EmployeeDTO employeeDTO = employeeRepository.findById(employeeId)
+				.orElseThrow(() -> new EmployeeException(ErrorStatus.EMPLOYEEIDDONOTEXIST.getValue(),
+						ErrorStatus.EMPLOYEEIDDONOTEXIST.getReason(), ErrorStatus.EMPLOYEEIDDONOTEXIST.getDescription(),
+						HttpStatus.NOT_FOUND.value()));
 
 		return mapToResponse(employeeDTO);
+	}
+
+	@Override
+	public List<EmployeeResponse> searchEmployees(String keyword) {
+
+		if (keyword == null || keyword.isBlank()) {
+			throw new EmployeeException(ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getValue(),
+					ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getReason(),
+					ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+
+		List<EmployeeResponse> responseList = new ArrayList<>();
+
+		List<EmployeeDTO> employeeDTOList = employeeRepository
+				.findByEmployeeCodeContainingIgnoreCaseOrEmployeeDesignationContainingIgnoreCase(keyword, keyword);
+		
+		for(EmployeeDTO dto : employeeDTOList)
+		{
+			EmployeeResponse response = mapToResponse(dto);
+			
+			responseList.add(response);
+		}
+
+		return responseList;
 	}
 
 	@Override
