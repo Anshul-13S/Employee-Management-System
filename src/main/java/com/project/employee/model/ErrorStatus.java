@@ -30,6 +30,7 @@ public enum ErrorStatus {
     DEPARTMENTREQUESTVALIDATIONERROR(25,"DepartmentRequest Is Invalid", "Please Provide Valid DepartmentRequest"),
     DEPARTMENTSEARCHKEYISNULL(27, "DepartmentSearchKey Is Null or Empty", "Please Provide DepartmentSearchKey"),
     EMPLOYEESEARCHKEYTOOLONG(28, "EmployeeSearchKey Too Long", "EmployeeSearchKey Cannot Exceed 100 Characters"),
+    DEPARTMENTSEARCHKEYTOOLONG(29, "DepartmentSearchKey Too Long", "DepartmentSearchKey Cannot Exceed 100 Characters"),
 	SOMETHINGWENTWRONG(50,"Something went wrong", "Please try again or connect with the support team");
 	
 	private int value;
