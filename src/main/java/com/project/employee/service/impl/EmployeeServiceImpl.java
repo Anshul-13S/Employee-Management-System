@@ -77,6 +77,13 @@ public class EmployeeServiceImpl implements EmployeeService {
 					ErrorStatus.EMPLOYEESEARCHKEYISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
 		}
 
+		if(keyword.length()>100)
+		{
+			throw new EmployeeException(ErrorStatus.EMPLOYEESEARCHKEYTOOLONG.getValue(),
+					ErrorStatus.EMPLOYEESEARCHKEYTOOLONG.getReason(),
+					ErrorStatus.EMPLOYEESEARCHKEYTOOLONG.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+		
 		List<EmployeeResponse> responseList = new ArrayList<>();
 
 		List<EmployeeDTO> employeeDTOList = employeeRepository
