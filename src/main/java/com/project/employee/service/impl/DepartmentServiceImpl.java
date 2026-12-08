@@ -66,9 +66,9 @@ public class DepartmentServiceImpl implements DepartmentService {
 	public List<DepartmentResponse> searchDepartments(String keyword) {
 
 		if (keyword == null || keyword.isBlank()) {
-			throw new DepartmentException(ErrorStatus.DEPARTMENTREQUESTVALIDATIONERROR.getValue(),
-					ErrorStatus.DEPARTMENTREQUESTVALIDATIONERROR.getReason(),
-					ErrorStatus.DEPARTMENTREQUESTVALIDATIONERROR.getDescription(), HttpStatus.BAD_REQUEST.value());
+			throw new DepartmentException(ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getValue(),
+					ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getReason(),
+					ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
 		}
 
 		List<DepartmentResponse> departmentResponseList = new ArrayList<>();
