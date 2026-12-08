@@ -70,6 +70,13 @@ public class DepartmentServiceImpl implements DepartmentService {
 					ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getReason(),
 					ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
 		}
+		
+		if(keyword.length()>100)
+		{
+			throw new DepartmentException(ErrorStatus.DEPARTMENTSEARCHKEYTOOLONG.getValue(),
+					ErrorStatus.DEPARTMENTSEARCHKEYTOOLONG.getReason(),
+					ErrorStatus.DEPARTMENTSEARCHKEYTOOLONG.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
 
 		List<DepartmentResponse> departmentResponseList = new ArrayList<>();
 
