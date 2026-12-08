@@ -72,9 +72,9 @@ public class EmployeeServiceImpl implements EmployeeService {
 	public List<EmployeeResponse> searchEmployees(String keyword) {
 
 		if (keyword == null || keyword.isBlank()) {
-			throw new EmployeeException(ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getValue(),
-					ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getReason(),
-					ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getDescription(), HttpStatus.BAD_REQUEST.value());
+			throw new EmployeeException(ErrorStatus.EMPLOYEESEARCHKEYISNULL.getValue(),
+					ErrorStatus.EMPLOYEESEARCHKEYISNULL.getReason(),
+					ErrorStatus.EMPLOYEESEARCHKEYISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
 		}
 
 		List<EmployeeResponse> responseList = new ArrayList<>();

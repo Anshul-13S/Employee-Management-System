@@ -17,6 +17,7 @@ public enum ErrorStatus {
 	EMPLOYEEDEPARTMENTISINVALID(13,"EmployeeDepartment Is Invalid", "EmployeeDepartment Can Only Be IT,HR,SALES"),
 	EMPLOYEEEXITDATEISINVALID(14,"EmployeeExitDate Is Invalid", "EmployeeExitDate Can Not Be Before The Joining Date"),
 	EMPLOYEEREQUESTVALIDATIONERROR(15,"EmployeeRequest Is Invalid", "Please Provide Valid EmployeeRequest"),
+	EMPLOYEESEARCHKEYISNULL(26, "EmployeeSearchKey Is Null or Empty", "Please Provide EmployeeSearchKey"),
 	DEPARTMENTIDDONOTEXIST(16,"DepartmentId Does Not Exist", "Please Provide Valid DepartmentId"),
 	DEPARTMENTIDISNULL(17,"DepartmentId Is Null or Empty", "Please Provide DepartmentId"),
 	DEPARTMENTCODENOTUNIQUE(18,"DepartmentCode Already Exists", "Please Provide Valid DepartmentCode"),
