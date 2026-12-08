@@ -17,4 +17,6 @@ public interface EmployeeService {
 
 	EmployeeResponse getEmployeeById(Long employeeId);
 
+	List<EmployeeResponse> searchEmployees(String keyword);
+
 }
