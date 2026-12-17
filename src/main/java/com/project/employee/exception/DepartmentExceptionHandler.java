@@ -37,6 +37,9 @@ public class DepartmentExceptionHandler extends ResponseEntityExceptionHandler{
             Map.entry(ErrorStatus.DEPARTMENTREQUESTVALIDATIONERROR.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTSEARCHKEYISNULL.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.DEPARTMENTSEARCHKEYTOOLONG.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.DEPARTMENTPAGINATIONPAGEORSIZEISNULL.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.DEPARTMENTPAGINATIONNEGATIVEPAGENUMBER.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.DEPARTMENTPAGINATIONINVALIDPAGESIZE.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.SOMETHINGWENTWRONG.getValue(), HttpStatus.INTERNAL_SERVER_ERROR)
     );
 

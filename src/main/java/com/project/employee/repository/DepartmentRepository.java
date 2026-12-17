@@ -2,6 +2,8 @@ package com.project.employee.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import com.project.employee.entity.DepartmentDTO;
@@ -15,5 +17,6 @@ public interface DepartmentRepository extends JpaRepository<DepartmentDTO,Long> 
 	
 	 List<DepartmentDTO> findByDepartmentNameContainingIgnoreCaseOrDepartmentCodeContainingIgnoreCase(
 	            String departmentName, String departmentCode);
-	
+	 
+	 Page<DepartmentDTO> findAll(Pageable pageable);
 }
