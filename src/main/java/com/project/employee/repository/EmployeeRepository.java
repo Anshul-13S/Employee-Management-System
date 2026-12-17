@@ -2,6 +2,8 @@ package com.project.employee.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -16,4 +18,6 @@ public interface EmployeeRepository extends JpaRepository<EmployeeDTO, Long> {
 
 	public List<EmployeeDTO> findByEmployeeCodeContainingIgnoreCaseOrEmployeeDesignationContainingIgnoreCase(
 			String employeeCode, String employeeDesignation);
+	
+	public Page<EmployeeDTO> findAll(Pageable pageable);
 }
