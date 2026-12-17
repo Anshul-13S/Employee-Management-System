@@ -5,8 +5,6 @@ import java.util.List;
 import com.project.employee.model.EmployeeRequest;
 import com.project.employee.model.EmployeeResponse;
 
-//Git practice: EmployeeService modification.
-
 public interface EmployeeService {
 
 	EmployeeResponse createEmployee(EmployeeRequest employeeRequest);

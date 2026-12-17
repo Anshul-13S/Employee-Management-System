@@ -24,8 +24,6 @@ import com.project.employee.service.EmployeeService;
 @RequestMapping(value="/employee")
 public class EmployeeController {
 	
-	// Git practice: EmployeeController modification.
-	
 	private static final Logger log = LoggerFactory.getLogger(EmployeeController.class);
 
 	private EmployeeService employeeService;
