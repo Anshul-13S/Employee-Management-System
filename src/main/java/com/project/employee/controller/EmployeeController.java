@@ -62,6 +62,7 @@ public class EmployeeController {
 	@GetMapping("/getEmployeesPage")
 	public ResponseEntity<Page<EmployeeResponse>> getEmployeesPage(@RequestParam(required=false)Integer page,@RequestParam(required=false)Integer size)
 	{
+		log.info("Inside getEmployeesPage API ");
 		Page<EmployeeResponse> response = employeeService.getEmployeesByPage(page,size);
 		
 		return ResponseEntity.ok(response);
