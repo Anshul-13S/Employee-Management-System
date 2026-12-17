@@ -34,6 +34,9 @@ public enum ErrorStatus {
     EMPLOYEEPAGINATIONPAGEORSIZEISNULL(30, "Required Pagination Parameters Is Null or Empty", "Please Provide Page And Size"),
     EMPLOYEEPAGINATIONNEGATIVEPAGENUMBER(31, "Page Number Is Invalid", "Page Number Can Not Be Less Than 0"),
     EMPLOYEEPAGINATIONINVALIDPAGESIZE(32, "Page Size Is Invalid", "Page Size Should Be Between 1 To 100"),
+    DEPARTMENTPAGINATIONPAGEORSIZEISNULL(33, "Required Pagination Parameters Is Null or Empty", "Please Provide Page And Size"),
+    DEPARTMENTPAGINATIONNEGATIVEPAGENUMBER(34, "Page Number Is Invalid", "Page Number Can Not Be Less Than 0"),
+    DEPARTMENTPAGINATIONINVALIDPAGESIZE(35, "Page Size Is Invalid", "Page Size Should Be Between 1 To 100"),
 	SOMETHINGWENTWRONG(50,"Something went wrong", "Please try again or connect with the support team");
 	
 	private int value;

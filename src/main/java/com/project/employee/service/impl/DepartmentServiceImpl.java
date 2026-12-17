@@ -4,6 +4,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -92,6 +96,18 @@ public class DepartmentServiceImpl implements DepartmentService {
 
 		return departmentResponseList;
 	}
+	
+	@Override
+	public Page<DepartmentResponse> getDepartmentsByPage(Integer page, Integer size) {
+		
+		validatePageAndSize(page, size);
+		
+		Pageable pageable = PageRequest.of(page,size,Sort.by(Sort.Direction.ASC, "departmentId"));
+		
+		Page<DepartmentDTO> departmentPage = departmentRepository.findAll(pageable);
+		
+		return departmentPage.map(this::mapToDepartmentResponse);
+	}
 
 	@Override
 	public DepartmentResponse createDepartment(DepartmentRequest request) {
@@ -151,6 +167,30 @@ public class DepartmentServiceImpl implements DepartmentService {
 					HttpStatus.NOT_FOUND.value());
 		}
 	}
+	
+     private void validatePageAndSize(Integer page, Integer size) {
+		
+		if(page==null || size==null)
+		{
+			throw new DepartmentException(ErrorStatus.DEPARTMENTPAGINATIONPAGEORSIZEISNULL.getValue(),
+					ErrorStatus.DEPARTMENTPAGINATIONPAGEORSIZEISNULL.getReason(),
+					ErrorStatus.DEPARTMENTPAGINATIONPAGEORSIZEISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+		
+		if(page<0)
+		{
+			throw new DepartmentException(ErrorStatus.DEPARTMENTPAGINATIONNEGATIVEPAGENUMBER.getValue(),
+					ErrorStatus.DEPARTMENTPAGINATIONNEGATIVEPAGENUMBER.getReason(),
+					ErrorStatus.DEPARTMENTPAGINATIONNEGATIVEPAGENUMBER.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+		
+		if(size<1 || size>100)
+		{
+			throw new DepartmentException(ErrorStatus.DEPARTMENTPAGINATIONINVALIDPAGESIZE.getValue(),
+					ErrorStatus.DEPARTMENTPAGINATIONINVALIDPAGESIZE.getReason(),
+					ErrorStatus.DEPARTMENTPAGINATIONINVALIDPAGESIZE.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+	}
 
 	private DepartmentResponse mapToDepartmentResponse(DepartmentDTO departmentDTO) {
 
@@ -159,5 +199,4 @@ public class DepartmentServiceImpl implements DepartmentService {
 				departmentDTO.getDepartmentMaxSalary(), departmentDTO.getActive(),
 				departmentDTO.getDepartmentCreatedAt(), departmentDTO.getDepartmentUpdatedAt());
 	}
-
 }
