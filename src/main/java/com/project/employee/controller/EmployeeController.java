@@ -72,6 +72,7 @@ public class EmployeeController {
 	public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeRequest employeeRequest)
 	{
 		log.info("Inside createEmployee API ");
+		log.info("Employee Create API processing started ");
 		EmployeeResponse employeeResponse = employeeService.createEmployee(employeeRequest);
 		
 		return new ResponseEntity<>(employeeResponse,HttpStatus.CREATED);
