@@ -41,6 +41,9 @@ public class EmployeeExceptionHandler extends ResponseEntityExceptionHandler {
             Map.entry(ErrorStatus.EMPLOYEEREQUESTVALIDATIONERROR.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.EMPLOYEESEARCHKEYISNULL.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.EMPLOYEESEARCHKEYTOOLONG.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.EMPLOYEEPAGINATIONPAGEORSIZEISNULL.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.EMPLOYEEPAGINATIONNEGATIVEPAGENUMBER.getValue(), HttpStatus.BAD_REQUEST),
+            Map.entry(ErrorStatus.EMPLOYEEPAGINATIONINVALIDPAGESIZE.getValue(), HttpStatus.BAD_REQUEST),
             Map.entry(ErrorStatus.SOMETHINGWENTWRONG.getValue(), HttpStatus.INTERNAL_SERVER_ERROR)
     );
 
