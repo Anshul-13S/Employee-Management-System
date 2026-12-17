@@ -64,6 +64,7 @@ public class EmployeeController {
 	{
 		log.info("Inside getEmployeesPage API ");
 		log.info("Employee Pagination API processing started ");
+		log.info("Employee Pagination API execution started ");
 		Page<EmployeeResponse> response = employeeService.getEmployeesByPage(page,size);
 		
 		return ResponseEntity.ok(response);
